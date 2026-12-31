@@ -3,6 +3,7 @@ name = "tinydroid"
 version = "0.11.5"
 edition = "2021"
 license = "PolyForm-Noncommercial-1.0.0"
+description = "Runs Android apps on Linux and Windows without an emulated computer: no virtual machine, no kernel to boot"
 repository = "https://github.com/zhinea/tinydroid"
 
 [features]
@@ -13,7 +14,8 @@ github = []
 lazy = ["tinydroid-core/lazy"]
 
 [dependencies]
-tinydroid-core = { path = "../core", default-features = false }
+# the version is the one of the crate that is on crates.io, which `cargo publish` needs, and it has to be the code that this one is built and tried with
+tinydroid-core = { path = "../core", version = "0.1", default-features = false }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
